@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Page Header -->
+    <div class="text-center mb-16">
+        <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+            Latest Blog Posts
+        </h1>
+        <p class="mt-5 max-w-xl mx-auto text-xl text-gray-500">
+            Discover insights, stories, and ideas from our community
+        </p>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        {% for post in posts %}
+        <article class="group relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+            <!-- Book Icon Placeholder -->
+            <div class="h-48 bg-gradient-to-r from-primary-100 to-primary-200 flex items-center justify-center">
+                <svg class="h-20 w-20 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex items-center text-sm text-gray-500 mb-3">
+                    <span>{{ post.created_at|date:"F d, Y" }}</span>
+                    <span class="mx-2">•</span>
+                    <span>{{ post.author.username }}</span>
+                </div>
+                
+                <h2 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors duration-200 mb-3">
+                    <a href="{% url 'post_detail' post.pk %}" class="focus:outline-none">
+                        {{ post.title }}
+                    </a>
+                </h2>
+                
+                <div class="prose prose-sm max-w-none text-gray-500 mb-4 line-clamp-3">
+                    {{ post.content|safe|truncatewords_html:30 }}
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium {% if post.status == 'published' %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+                        {{ post.get_status_display }}
+                    </span>
+                    
+                    <a href="{% url 'post_detail' post.pk %}" class="inline-flex items-center text-primary-600 hover:text-primary-800 font-medium group">
+                        Read more
+                        <svg class="ml-1 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="md:col-span-2 lg:col-span-3 text-center py-12">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="mt-2 text-lg font-medium text-gray-900">No posts yet</h3>
+            <p class="mt-1 text-gray-500">Be the first to create a post!</p>
+            {% if user.is_authenticated %}
+            <div class="mt-6">
+                <a href="{% url 'create_post' %}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                    <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                    Create Post
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

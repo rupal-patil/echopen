@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md overflow-hidden p-6">
+        <h1 class="text-3xl font-bold mb-6">Delete Post</h1>
+        
+        <p class="mb-6">Are you sure you want to delete "{{ post.title }}"?</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="flex space-x-4">
+                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded transition duration-300">
+                    Confirm Delete
+                </button>
+                <a href="{% url 'post_detail' post.pk %}" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded transition duration-300">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
