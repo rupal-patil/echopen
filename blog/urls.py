@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path,re_path
 from . import views, views_api
 from rest_framework_simplejwt.views import TokenRefreshView,TokenObtainPairView
 
@@ -13,9 +13,12 @@ urlpatterns = [
     path('login/', views.user_login, name='login'),
     path('register/', views.user_register, name='register'),
     path('logout/', views.user_logout, name='logout'),
+    path("*/",views.not_found,name="not_found"),
     
 
     path('api/posts/', views_api.BlogPostListCreateView.as_view(), name='blogpost-list-create'),
     path('api/posts/<int:pk>/', views_api.BlogPostRetrieveUpdateDestroyView.as_view(), name='blogpost-detail'),
+
+    re_path(r'^.*$', views.not_found),
 
 ]

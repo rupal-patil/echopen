@@ -1,36 +1,74 @@
-{% extends 'base.html' %}
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gray-100 font-sans">
+    
 {% block content %}
-    <div class="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden p-6">
-        <h1 class="text-2xl font-bold mb-6 text-center">Login</h1>
+<div class="max-w-md w-full bg-white rounded-lg shadow-md overflow-hidden p-6">
+    <h1 class="text-2xl font-bold mb-6 text-center">Login</h1>
+    
+    <form method="post">
+        {% csrf_token %}
         
-        <form method="post">
-            {% csrf_token %}
-            
-            <div class="mb-4">
-                <label class="block text-gray-700 font-bold mb-2" for="username">
-                    Username
-                </label>
-                <input type="text" id="username" name="username" 
-                       class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-green-500">
-            </div>
-            
-            <div class="mb-6">
-                <label class="block text-gray-700 font-bold mb-2" for="password">
-                    Password
-                </label>
-                <input type="password" id="password" name="password" 
-                       class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-green-500">
-            </div>
-            
-            <div class="flex items-center justify-between">
-                <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-300" type="submit">
-                    Login
-                </button>
-                <a href="{% url 'register' %}" class="inline-block align-baseline font-bold text-sm text-gray-500 hover:text-gray-800 transition duration-300">
-                    Register
-                </a>
-            </div>
-        </form>
-    </div>
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="username">
+                Username
+            </label>
+            <input type="text" id="username" name="username" 
+                   class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-green-500">
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-gray-700 font-bold mb-2" for="password">
+                Password
+            </label>
+            <input type="password" id="password" name="password" 
+                   class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-green-500">
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-300" type="submit">
+                Login
+            </button>
+            <a href="{% url 'register' %}" class="inline-block align-baseline font-bold text-sm text-gray-500 hover:text-gray-800 transition duration-300">
+                Register
+            </a>
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-4 text-center">
+            <a href="javascript:history.back()" class="text-sm text-gray-500 hover:text-gray-800 transition duration-300">
+                ← Back
+            </a>
+        </div>
+    </form>
+</div>
 {% endblock %}
+
+</body>
+</html>

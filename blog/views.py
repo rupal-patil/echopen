@@ -107,3 +107,6 @@ def user_logout(request):
     logout(request)
     messages.success(request, 'You have been logged out.')
     return redirect('home')
+
+def not_found(request, exception=None):
+    return render(request, "404.html", status=404)
